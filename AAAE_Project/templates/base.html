@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Sharpener{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1>Sharpener</h1>
+        <p>Automated Academic Assessment and Evaluation Engine</p>
+        {% if session.get('user_id') %}
+        <p>
+            Logged in as: {{ session.get('display_name') or session.get('email') }}
+            ({{ session.get('role') }}) |
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+        </p>
+        {% endif %}
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

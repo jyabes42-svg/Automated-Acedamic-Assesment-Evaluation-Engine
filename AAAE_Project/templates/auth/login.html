@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+    <h2>{{ role|capitalize }} Login</h2>
+
+    <p><a class="button" href="{{ url_for('auth.google_login') }}">Sign in with Google</a></p>
+
+    <hr>
+
+    <h3>Simple Login (backup)</h3>
+    <p class="note">Use this only if Google login does not work.</p>
+
+    <form method="POST" action="{{ url_for('auth.fallback_login') }}">
+        <label for="name">Your Name</label>
+        <input type="text" name="name" id="name" required>
+
+        <label for="email">Your Email</label>
+        <input type="email" name="email" id="email" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p><a href="{{ url_for('auth.role_select') }}">Back</a></p>
+{% endblock %}

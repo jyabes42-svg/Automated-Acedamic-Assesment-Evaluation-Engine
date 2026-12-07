@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Display Name{% endblock %}
+
+{% block content %}
+    <h2>Set Your Display Name</h2>
+    <p>This is the name shown inside class cells. You can change it later.</p>
+
+    <form method="POST" action="{{ url_for('auth.display_name') }}">
+        <label for="display_name">Display Name</label>
+        <input type="text" name="display_name" id="display_name"
+               value="{{ current_name }}" maxlength="50" required>
+
+        <button type="submit">Continue</button>
+    </form>
+{% endblock %}
