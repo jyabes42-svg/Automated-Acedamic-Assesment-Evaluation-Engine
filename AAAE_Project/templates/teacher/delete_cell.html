@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Class Cell{% endblock %}
+
+{% block content %}
+    <h2>Delete Class Cell</h2>
+
+    <div class="warning">
+        <p><b>Warning:</b> You are about to delete the class cell
+        "{{ cell['cell_name'] }}" (code {{ cell['class_code'] }}).</p>
+        <p>Deleting a class cell is <b>permanent</b>. The cell and everything inside it
+        will be destroyed and <b>cannot be recovered</b>.</p>
+    </div>
+
+    <form method="POST" action="{{ url_for('teacher.delete_cell', cell_id=cell['cell_id']) }}">
+        <p>
+            <label>
+                <input type="checkbox" name="confirm" value="yes">
+                I understand that this cannot be undone.
+            </label>
+        </p>
+
+        <button type="submit" class="danger-button">Delete Permanently</button>
+    </form>
+
+    <p><a href="{{ url_for('teacher.home') }}">Cancel</a></p>
+{% endblock %}

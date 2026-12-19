@@ -31,10 +31,12 @@ def init_db():
 
         CREATE TABLE IF NOT EXISTS class_cell (
             cell_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
             cell_name TEXT NOT NULL,
             class_code TEXT NOT NULL UNIQUE,
             qr_code TEXT,
-            user_id INTEGER NOT NULL,
+            banner_color TEXT NOT NULL DEFAULT '#cfe2ff',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY (user_id) REFERENCES user(user_id)
         );
     ''')

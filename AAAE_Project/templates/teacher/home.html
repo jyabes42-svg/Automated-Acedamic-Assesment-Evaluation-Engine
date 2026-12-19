@@ -4,7 +4,32 @@
 
 {% block content %}
     <h2>Teacher Home</h2>
-    <p>Welcome, {{ session.get('display_name') }}.</p>
-    <p>Class Cell management will be added in Module 2.</p>
-    <p><a href="{{ url_for('auth.display_name') }}">Change display name</a></p>
+    <p>
+        Teacher: {{ session.get('display_name') }} |
+        <a href="{{ url_for('auth.display_name') }}">Edit name</a>
+    </p>
+    <p>Class Cells: {{ total }} of {{ max_cells }}</p>
+
+    {% if total < max_cells %}
+        <p><a class="button" href="{{ url_for('teacher.create_cell') }}">+ Create Class Cell</a></p>
+    {% else %}
+        <p class="note">You have reached the maximum of {{ max_cells }} class cells. Delete one to create a new one.</p>
+    {% endif %}
+
+    {% if cells %}
+        {% for cell in cells %}
+            <div class="banner" style="background-color: {{ cell['banner_color'] }};">
+                <h3>{{ cell['cell_name'] }}</h3>
+                <p>Class Code: <b>{{ cell['class_code'] }}</b></p>
+                <p class="note">Created: {{ cell['created_at'][:10] }}</p>
+                <p class="banner-links">
+                    <a href="{{ url_for('teacher.show_qr', cell_id=cell['cell_id']) }}">Show QR Code</a> |
+                    <a href="{{ url_for('teacher.rename_cell', cell_id=cell['cell_id']) }}">Rename</a> |
+                    <a href="{{ url_for('teacher.delete_cell', cell_id=cell['cell_id']) }}">Delete</a>
+                </p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No class cells yet. Click "+ Create Class Cell" to make your first one.</p>
+    {% endif %}
 {% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Rename Class Cell{% endblock %}
+
+{% block content %}
+    <h2>Rename Class Cell</h2>
+
+    <form method="POST" action="{{ url_for('teacher.rename_cell', cell_id=cell['cell_id']) }}">
+        <label for="cell_name">New Name</label>
+        <input type="text" name="cell_name" id="cell_name"
+               value="{{ cell['cell_name'] }}" maxlength="50" required>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <p><a href="{{ url_for('teacher.home') }}">Cancel</a></p>
+{% endblock %}{% extends "base.html" %}
+
+{% block title %}Rename Class Cell{% endblock %}
+
+{% block content %}
+    <h2>Rename Class Cell</h2>
+
+    <form method="POST" action="{{ url_for('teacher.rename_cell', cell_id=cell['cell_id']) }}">
+        <label for="cell_name">New Name</label>
+        <input type="text" name="cell_name" id="cell_name"
+               value="{{ cell['cell_name'] }}" maxlength="50" required>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <p><a href="{{ url_for('teacher.home') }}">Cancel</a></p>
+{% endblock %}

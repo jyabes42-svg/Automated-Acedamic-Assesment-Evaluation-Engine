@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Create Class Cell{% endblock %}
+
+{% block content %}
+    <h2>Create Class Cell</h2>
+
+    <p>
+        Teacher name: <b>{{ session.get('display_name') }}</b><br>
+        <a href="{{ url_for('auth.display_name') }}">Edit my display name</a>
+    </p>
+
+    <form method="POST" action="{{ url_for('teacher.create_cell') }}">
+        <label for="cell_name">Class Cell / Subject Name</label>
+        <input type="text" name="cell_name" id="cell_name" maxlength="50" required>
+
+        <button type="submit">Create Cell</button>
+    </form>
+
+    <p><a href="{{ url_for('teacher.home') }}">Back to Home</a></p>
+{% endblock %}
